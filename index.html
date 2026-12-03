@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#263b35">
+  <title>Buyback Management | Boutique</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark login-mark">B</div><p class="eyebrow">BOUTIQUE MANAGEMENT</p><h1>Admin Login</h1>
+      <p class="login-copy">Sign in to access your Buyback Follow-up.</p>
+      <label>Admin Password<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter admin password"></label>
+      <button class="btn btn-primary login-submit" type="submit">Login</button><p id="loginMessage" class="message" role="status"></p>
+    </form>
+  </section>
+  <div id="appShell" class="hidden">
+    <header class="topbar"><div class="brand-mark">B</div><div><h1>BUYBACK MANAGEMENT</h1><p>Boutique follow-up system · Online</p></div><span id="connectionState" class="connection-state">Connecting…</span><button id="logoutBtn" class="btn btn-light" type="button">Logout</button></header>
+    <main class="container">
+      <section class="stats" aria-label="Summary">
+        <article class="stat-card"><span>Total Articles</span><strong id="totalCount">0</strong></article><article class="stat-card"><span>Today's Follow-up</span><strong id="todayCount">0</strong></article><article class="stat-card"><span>Upcoming</span><strong id="upcomingCount">0</strong></article><article class="stat-card"><span>Overdue</span><strong id="overdueCount">0</strong></article>
+      </section>
+      <section class="panel" id="entryPanel"><div class="section-heading"><div><span class="eyebrow">NEW RECORD</span><h2>Buyback Entry Form</h2></div><span class="small-note">* Required fields</span></div>
+        <form id="entryForm"><input type="hidden" id="recordId"><div class="form-grid">
+          <label>Bill No. *<input id="billNo" required maxlength="40" placeholder="e.g. HB-001"></label><label>Bill Date *<input id="billDate" type="date" required></label>
+          <label class="wide">Customer Name *<input id="customerName" required maxlength="100" placeholder="Enter customer name"></label><label>Customer Contact No.<input id="contactNo" inputmode="tel" maxlength="20" placeholder="Mobile number"></label><label>Delivery Date *<input id="deliveryDate" type="date" required></label>
+          <label>Article No. *<input id="articleNo" required maxlength="50" placeholder="Enter article number"></label><label>Article Name *<input id="articleName" required maxlength="100" placeholder="e.g. Wedding Sherwani"></label>
+          <label>Article Category *<select id="articleCategory" required><option value="">Select category</option><option>SHERVANI</option><option>INDO JMC</option><option>INDO WESTERN</option><option>KOTI KURTA</option><option>KURTA</option><option>JODHPURI</option><option>BLAZER</option><option value="OTHER">OTHER</option></select></label>
+          <label id="otherCategoryWrap" class="hidden">Other Category Name<input id="otherCategory" maxlength="60" placeholder="Type category manually"></label><label>Ref Article<input id="refArticle" maxlength="80" placeholder="Reference article (optional)"></label><label class="wide">Remark<textarea id="remark" rows="3" placeholder="Enter remark (optional)"></textarea></label>
+        </div><div class="form-actions"><button class="btn btn-primary" type="submit" id="saveBtn">Save Buyback Entry</button><button class="btn btn-outline hidden" type="button" id="cancelEditBtn">Cancel Edit</button><span id="formMessage" role="status"></span></div></form>
+      </section>
+      <section class="panel"><div class="section-heading"><div><span class="eyebrow">ARTICLE TRACKING</span><h2>Buyback Follow-up</h2></div><div class="export-actions"><button class="btn btn-outline" id="excelBtn" type="button">Export Excel</button><button class="btn btn-dark" id="pdfBtn" type="button">Export PDF</button></div></div>
+        <div class="filters"><label>Delivery Date — From<input type="date" id="dateFrom"></label><label>Delivery Date — To<input type="date" id="dateTo"></label><label>Article Type<select id="categoryFilter"><option value="">All Article Types</option><option>SHERVANI</option><option>INDO JMC</option><option>INDO WESTERN</option><option>KOTI KURTA</option><option>KURTA</option><option>JODHPURI</option><option>BLAZER</option><option value="OTHER">OTHER</option></select></label><label class="search-label">Search<input id="searchInput" type="search" placeholder="Article no., name or bill no."></label><button class="btn btn-outline reset-btn" id="resetFilterBtn" type="button">Reset Filter</button></div>
+        <div class="table-meta"><span id="resultCount">0 records</span><span>Sorted by Delivery Date (earliest first)</span></div>
+        <div class="table-wrap"><table id="followupTable"><thead><tr><th>NO.</th><th>DELIVERY DATE</th><th>ARTICLE NO.</th><th>ARTICLE NAME</th><th>BILL NO.</th><th>WORK</th><th>STITCH</th><th>ALL</th><th class="no-print">CATEGORY</th><th class="no-print">ACTIONS</th></tr></thead><tbody id="followupBody"><tr><td colspan="10" class="empty">Loading records…</td></tr></tbody></table></div>
+        <p class="footnote">PDF export opens the print window. Choose “Save as PDF” in your browser's print destination.</p>
+      </section>
+      <section class="storage-note"><strong>Online Database:</strong> Buyback records are saved in your Google Sheets database through Google Apps Script. After setup, the same records are available when you sign in from another device. Keep your admin password private.</section>
+    </main><footer>BUYBACK MANAGEMENT · Boutique daily follow-up</footer>
+  </div>
+  <script>window.BUYBACK_CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbxp2icnl4hTip7CDwSh8wVi0mGe-oONpJEHHrTLkvVF-FA_-IbEtrjRQMPkzbOvMCcbwg/exec"};</script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="script.js"></script>
+</body></html>
